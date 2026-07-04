@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayLedger — Hotel Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="mark">StayLedger</span>
+    <span class="tag">Hotel Booking</span>
+  </div>
+  <div class="nav-tabs">
+    <button data-view="search" class="active">Search</button>
+    <button data-view="history">My Bookings</button>
+    <button data-view="admin">Manage Hotels</button>
+  </div>
+</div>
+
+<!-- ============ SEARCH VIEW ============ -->
+<div class="view active" id="view-search">
+
+  <div class="hero" style="margin:-40px -28px 0;border-radius:0;">
+    <div class="eyebrow">Find your next stay</div>
+    <h1>Search hotels by city, dates &amp; guests</h1>
+    <p>Compare rooms, check real-time availability, and confirm your booking in minutes.</p>
+  </div>
+
+  <form class="search-card" id="search-form">
+    <div class="field">
+      <label for="s-city">City</label>
+      <input id="s-city" type="text" placeholder="e.g. Lahore" list="city-list" autocomplete="off">
+      <datalist id="city-list"></datalist>
+    </div>
+    <div class="field">
+      <label for="s-checkin">Check-in</label>
+      <input id="s-checkin" type="date" required>
+    </div>
+    <div class="field">
+      <label for="s-checkout">Check-out</label>
+      <input id="s-checkout" type="date" required>
+    </div>
+    <div class="field">
+      <label for="s-guests">Guests</label>
+      <input id="s-guests" type="number" min="1" value="2">
+    </div>
+    <div class="field search-btn">
+      <button type="submit" class="btn btn-primary btn-block">Search</button>
+    </div>
+  </form>
+
+  <div id="search-error" class="hint" style="text-align:center;color:var(--danger);display:none;"></div>
+
+  <div class="section-heading">
+    <h2 id="results-title">All hotels</h2>
+    <span id="results-count"></span>
+  </div>
+  <div class="hotel-grid" id="hotel-grid"></div>
+
+  <!-- Hotel detail sub-view -->
+  <div id="hotel-detail" style="display:none;">
+    <button class="back-link" id="back-to-results">&larr; Back to results</button>
+    <div class="detail-header">
+      <div>
+        <img class="gallery-main" id="gallery-main" src="" alt="">
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+      <div class="detail-info">
+        <div class="city-tag" id="detail-city"></div>
+        <h2 id="detail-name"></h2>
+        <p class="desc" id="detail-desc"></p>
+        <div class="facility-list" id="detail-facilities"></div>
+      </div>
+    </div>
+    <h3 style="margin-bottom:14px;">Available rooms</h3>
+    <div id="detail-dates-hint" class="hint"></div>
+    <div class="rooms-panel" id="rooms-panel"></div>
+  </div>
+
+</div>
+
+<!-- ============ HISTORY VIEW ============ -->
+<div class="view" id="view-history">
+  <div class="section-heading" style="margin-top:0;">
+    <h2>Booking history</h2>
+    <span>Look up bookings by phone or CNIC</span>
+  </div>
+  <div class="filter-row">
+    <div class="field">
+      <label>Phone or CNIC</label>
+      <input id="history-filter" type="text" placeholder="Leave blank to view all">
+    </div>
+    <button class="btn btn-secondary" id="history-search-btn">Filter</button>
+    <button class="btn btn-ghost" id="history-clear-btn">Clear</button>
+  </div>
+  <div id="history-list"></div>
+</div>
+
+<!-- ============ ADMIN VIEW ============ -->
+<div class="view" id="view-admin">
+  <div class="section-heading" style="margin-top:0;">
+    <h2>Manage hotels</h2>
+    <span id="admin-count"></span>
+  </div>
+  <div class="admin-grid">
+    <div class="admin-form">
+      <h3 id="admin-form-title">Add a hotel</h3>
+      <form id="hotel-form">
+        <input type="hidden" id="h-id">
+        <div class="field"><label>Hotel name</label><input id="h-name" required></div>
+        <div class="field"><label>City</label><input id="h-city" required></div>
+        <div class="field"><label>Description</label><textarea id="h-desc" required></textarea></div>
+        <div class="field"><label>Image URLs (comma separated)</label><textarea id="h-images" placeholder="https://..., https://..."></textarea></div>
+        <div class="field"><label>Facilities (comma separated)</label><input id="h-facilities" placeholder="Wifi, Pool, Breakfast"></div>
+
+        <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);font-weight:600;">Room types</label>
+        <div id="room-rows"></div>
+        <button type="button" class="btn btn-ghost" id="add-room-row" style="margin:6px 0 16px;font-size:12px;padding:8px 14px;">+ Add room type</button>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary btn-block" id="hotel-form-submit">Save hotel</button>
+          <button type="button" class="btn btn-ghost" id="hotel-form-cancel" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </div>
+    <div id="admin-hotel-list"></div>
+  </div>
+</div>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal-overlay" id="booking-modal-overlay">
+  <div class="modal">
+    <button class="close-x" data-close="booking-modal-overlay">&times;</button>
+    <h3>Book your room</h3>
+    <div class="sub" id="booking-modal-sub"></div>
+    <form id="booking-form">
+      <div class="field"><label>Guest name</label><input id="b-name" required></div>
+      <div class="field"><label>CNIC</label><input id="b-cnic" placeholder="42101-1234567-1" required></div>
+      <div class="field"><label>Phone number</label><input id="b-phone" placeholder="03xx-xxxxxxx" required></div>
+      <div class="field">
+        <label>Payment method</label>
+        <select id="b-payment">
+          <option>Cash at hotel</option>
+          <option>Credit / Debit card</option>
+          <option>Online transfer</option>
+        </select>
+      </div>
+      <div id="cost-breakdown"></div>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button type="submit" class="btn btn-primary btn-block">Confirm booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CONFIRMATION MODAL ============ -->
+<div class="modal-overlay" id="confirm-modal-overlay">
+  <div class="modal">
+    <button class="close-x" data-close="confirm-modal-overlay">&times;</button>
+    <div style="text-align:center;">
+      <div style="font-size:38px;">&#10003;</div>
+      <h3>Booking confirmed</h3>
+      <div class="sub">A confirmation ticket has been added to your booking history.</div>
+    </div>
+    <div id="confirm-details"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="confirm-done-btn">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

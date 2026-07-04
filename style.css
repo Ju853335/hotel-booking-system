@@ -1,0 +1,264 @@
+:root{
+    --ink:#16232C;
+    --sand:#F6F1E7;
+    --paper:#FFFDF9;
+    --brass:#C79A4B;
+    --brass-dark:#A87F38;
+    --teal:#2E5C58;
+    --teal-light:#e7efec;
+    --line:#DCD3C0;
+    --text:#26313B;
+    --text-soft:#5B6772;
+    --danger:#A63D3D;
+    --danger-bg:#F7E9E7;
+    --success:#3F7A5C;
+    --radius:14px;
+    --shadow: 0 10px 30px -12px rgba(22,35,44,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--sand);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  button{font-family:'Inter',sans-serif;cursor:pointer;}
+
+  /* ---------- Top nav ---------- */
+  .topbar{
+    background:var(--ink);
+    color:var(--sand);
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;top:0;z-index:50;
+  }
+  .brand{
+    display:flex;align-items:baseline;gap:10px;
+  }
+  .brand .mark{
+    font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--sand);
+  }
+  .brand .tag{
+    font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass);
+  }
+  .nav-tabs{display:flex;gap:6px;background:rgba(255,255,255,0.06);padding:4px;border-radius:999px;}
+  .nav-tabs button{
+    background:transparent;border:none;color:var(--sand);opacity:0.7;
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;
+    transition:all .2s;
+  }
+  .nav-tabs button.active{background:var(--brass);color:var(--ink);opacity:1;font-weight:600;}
+  .nav-tabs button:hover{opacity:1;}
+
+  .view{display:none;max-width:1080px;margin:0 auto;padding:40px 28px 90px;}
+  .view.active{display:block;}
+
+  /* ---------- Hero / search ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--sand);
+    padding:56px 28px 84px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-size:12px;text-transform:uppercase;letter-spacing:0.2em;color:var(--brass);margin-bottom:14px;
+  }
+  .hero h1{color:var(--paper);font-size:44px;font-weight:600;max-width:640px;margin:0 auto 10px;}
+  .hero p{color:#B9C2C6;max-width:520px;margin:0 auto;font-size:15px;}
+
+  .search-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    max-width:920px;
+    margin:-46px auto 0;
+    padding:22px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 0.8fr auto;
+    gap:14px;
+    position:relative;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;text-align:left;}
+  .field label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);font-weight:600;}
+  .field input,.field select{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    background:var(--sand);
+    color:var(--text);
+  }
+  .field input:focus,.field select:focus,button:focus-visible,textarea:focus{
+    outline:2px solid var(--brass);outline-offset:1px;
+  }
+  .btn{
+    border:none;border-radius:8px;padding:12px 20px;font-weight:600;font-size:14px;
+  }
+  .btn-primary{background:var(--brass);color:var(--ink);}
+  .btn-primary:hover{background:var(--brass-dark);}
+  .btn-secondary{background:var(--teal-light);color:var(--teal);}
+  .btn-secondary:hover{background:#d9e6e1;}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .btn-danger{background:var(--danger-bg);color:var(--danger);}
+  .btn-danger:hover{background:#f1d9d6;}
+  .btn-block{width:100%;}
+  .btn:disabled{opacity:0.45;cursor:not-allowed;}
+
+  .search-btn{display:flex;align-items:flex-end;}
+
+  /* ---------- results ---------- */
+  .section-heading{display:flex;align-items:baseline;justify-content:space-between;margin:44px 0 18px;}
+  .section-heading h2{font-size:24px;}
+  .section-heading span{color:var(--text-soft);font-size:13px;}
+
+  .hotel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+  .hotel-card{
+    background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;transition:transform .15s;
+  }
+  .hotel-card:hover{transform:translateY(-3px);}
+  .hotel-card img{width:100%;height:170px;object-fit:cover;display:block;}
+  .hotel-card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .hotel-card .city-tag{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--teal);font-weight:700;}
+  .hotel-card h3{font-size:19px;}
+  .hotel-card .desc{font-size:13px;color:var(--text-soft);line-height:1.5;flex:1;}
+  .hotel-card .meta-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
+  .price-from{font-size:13px;color:var(--text-soft);}
+  .price-from b{color:var(--ink);font-size:16px;}
+
+  .empty-state{
+    text-align:center;padding:60px 20px;color:var(--text-soft);
+    border:1px dashed var(--line);border-radius:var(--radius);background:rgba(255,255,255,0.4);
+  }
+  .empty-state h3{margin-bottom:6px;color:var(--ink);}
+
+  /* ---------- hotel detail ---------- */
+  .back-link{background:none;border:none;color:var(--teal);font-weight:600;font-size:13px;padding:0;margin-bottom:16px;}
+  .detail-header{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;margin-bottom:30px;}
+  .gallery-main{width:100%;height:320px;object-fit:cover;border-radius:var(--radius);}
+  .gallery-thumbs{display:flex;gap:8px;margin-top:8px;}
+  .gallery-thumbs img{width:64px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:0.65;border:2px solid transparent;}
+  .gallery-thumbs img.active{opacity:1;border-color:var(--brass);}
+  .detail-info{display:flex;flex-direction:column;gap:14px;}
+  .detail-info .city-tag{font-size:12px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+  .detail-info p.desc{color:var(--text-soft);font-size:14px;line-height:1.6;}
+  .facility-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .facility-chip{
+    background:var(--teal-light);color:var(--teal);font-size:12px;font-weight:600;
+    padding:6px 12px;border-radius:999px;
+  }
+
+  .rooms-panel{display:flex;flex-direction:column;gap:14px;}
+  .room-card{
+    background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:18px 20px;display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;
+  }
+  .room-card .rtype{font-size:16px;font-weight:600;color:var(--ink);}
+  .room-card .rcap{font-size:12px;color:var(--text-soft);margin-top:4px;}
+  .room-card .rprice{font-size:18px;font-weight:700;color:var(--ink);text-align:right;}
+  .room-card .rprice span{display:block;font-size:11px;font-weight:500;color:var(--text-soft);}
+  .avail-msg{font-size:12px;margin-top:4px;font-weight:600;}
+  .avail-msg.ok{color:var(--success);}
+  .avail-msg.no{color:var(--danger);}
+
+  /* ---------- modal ---------- */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(22,35,44,0.55);
+    align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:var(--paper);border-radius:var(--radius);max-width:460px;width:100%;
+    padding:28px;max-height:88vh;overflow-y:auto;
+  }
+  .modal h3{font-size:20px;margin-bottom:4px;}
+  .modal .sub{color:var(--text-soft);font-size:13px;margin-bottom:18px;}
+  .modal .field{margin-bottom:14px;}
+  .modal-actions{display:flex;gap:10px;margin-top:10px;}
+  .close-x{position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;color:var(--text-soft);}
+  .modal{position:relative;}
+  .cost-line{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line);}
+  .cost-line.total{font-weight:700;font-size:15px;border-bottom:none;color:var(--ink);padding-top:10px;}
+
+  /* ---------- ticket stub (signature element) ---------- */
+  .ticket{
+    background:var(--paper);border-radius:16px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr 190px;position:relative;overflow:visible;margin-bottom:22px;
+  }
+  .ticket .stub-main{padding:22px 24px;border-right:2px dashed var(--line);position:relative;}
+  .ticket .stub-side{padding:22px 20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;background:var(--teal);color:var(--sand);border-radius:0 16px 16px 0;}
+  .ticket .stub-side .ref-label{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:#BFD6CF;}
+  .ticket .stub-side .ref{font-size:16px;font-weight:700;}
+  .ticket .stub-side .status{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;}
+  .ticket .stub-side .status.confirmed{background:#3F7A5C;color:#fff;}
+  .ticket .stub-side .status.cancelled{background:#8a4b4b;color:#fff;}
+  .ticket .notch{
+    position:absolute;width:22px;height:22px;background:var(--sand);border-radius:50%;
+    right:-11px;
+  }
+  .ticket .notch.top{top:-11px;}
+  .ticket .notch.bottom{bottom:-11px;}
+  .ticket h4{font-size:17px;margin-bottom:2px;}
+  .ticket .hotel-sub{font-size:12px;color:var(--text-soft);margin-bottom:12px;}
+  .ticket-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .ticket-grid div{font-size:12px;}
+  .ticket-grid div b{display:block;font-size:13px;color:var(--ink);margin-top:2px;}
+  .ticket .actions{margin-top:14px;display:flex;gap:8px;}
+
+  /* ---------- history filter ---------- */
+  .filter-row{display:flex;gap:12px;align-items:flex-end;margin-bottom:26px;flex-wrap:wrap;}
+  .filter-row .field{min-width:200px;}
+
+  /* ---------- admin ---------- */
+  .admin-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:start;}
+  .admin-form{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;position:sticky;top:90px;}
+  .admin-form h3{margin-bottom:16px;}
+  .admin-form textarea{
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;font-family:'Inter',sans-serif;
+    background:var(--sand);width:100%;resize:vertical;min-height:56px;
+  }
+  .room-row{display:grid;grid-template-columns:1fr 70px 90px 70px auto;gap:8px;align-items:center;margin-bottom:8px;}
+  .room-row input{padding:8px;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--sand);}
+  .small-x{background:var(--danger-bg);color:var(--danger);border:none;border-radius:6px;width:30px;height:30px;font-weight:700;}
+  .admin-hotel-card{
+    background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px;
+    display:flex;gap:16px;
+  }
+  .admin-hotel-card img{width:96px;height:74px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+  .admin-hotel-card .info{flex:1;}
+  .admin-hotel-card .info h4{font-size:16px;}
+  .admin-hotel-card .info .city-tag{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;}
+  .admin-hotel-card .rooms-mini{font-size:12px;color:var(--text-soft);margin-top:6px;}
+  .admin-hotel-card .actions{display:flex;flex-direction:column;gap:8px;}
+  .admin-hotel-card .actions button{font-size:12px;padding:7px 14px;}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--ink);color:var(--sand);padding:12px 22px;border-radius:999px;font-size:13px;font-weight:500;
+    box-shadow:var(--shadow);z-index:200;display:none;
+  }
+  .toast.show{display:block;}
+
+  .hint{font-size:12px;color:var(--text-soft);margin-top:-8px;margin-bottom:12px;}
+
+  @media(max-width:840px){
+    .search-card{grid-template-columns:1fr 1fr;}
+    .detail-header{grid-template-columns:1fr;}
+    .admin-grid{grid-template-columns:1fr;}
+    .admin-form{position:static;}
+    .ticket{grid-template-columns:1fr;}
+    .ticket .stub-main{border-right:none;border-bottom:2px dashed var(--line);}
+    .ticket .stub-side{border-radius:0 0 16px 16px;}
+  }
